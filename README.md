@@ -38,6 +38,7 @@ npm install
 # 2. Criar o arquivo .env na raiz do projeto
 DATABASE_URL=postgres://postgres:SUA_SENHA@localhost:5432/school_control
 PORT=3000
+JWT_SECRET=123456
 
 # 3. Criar o banco de dados no PostgreSQL
 psql -U postgres -c "CREATE DATABASE school_control;"

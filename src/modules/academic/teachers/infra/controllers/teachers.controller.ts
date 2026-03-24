@@ -1,4 +1,7 @@
 import { TeacherDto } from "@academic/teachers/application/dto/teacher.dto";
+import { JwtAuthGuard } from 'src/modules/auth/infra/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/modules/auth/infra/guards/roles.guard';
+import { Roles } from 'src/modules/auth/infra/decorators/roles.decorator';
 import { CreateTeacherService } from "@academic/teachers/application/services/create-teacher.service";
 import { EditTeacherService } from "@academic/teachers/application/services/edit-teacher.service";
 import { ListTeachersService } from "@academic/teachers/application/services/list-teachers.service";
@@ -12,9 +15,12 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from "@nestjs/common";
 
 @Controller("teachers")
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('admin')
 export class TeachersController {
   constructor(
     private readonly createTeacherService: CreateTeacherService,

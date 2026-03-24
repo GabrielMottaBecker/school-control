@@ -1,3 +1,7 @@
+import { UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from 'src/modules/auth/infra/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/modules/auth/infra/guards/roles.guard';
+import { Roles } from 'src/modules/auth/infra/decorators/roles.decorator';
 import { StudentDto } from "@academic/students/application/dto/student.dto";
 import { CreateStudentService } from "@academic/students/application/services/create-student.service";
 import { EditStudentService } from "@academic/students/application/services/edit-student.service";
@@ -15,6 +19,8 @@ import {
 } from "@nestjs/common";
 
 @Controller("students")
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('admin')
 export class StudentsController {
   constructor(
     private readonly createStudentService: CreateStudentService,
