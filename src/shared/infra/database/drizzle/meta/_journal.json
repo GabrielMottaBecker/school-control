@@ -15,6 +15,20 @@
       "when": 1773098560992,
       "tag": "0001_add_teachers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1774382674803,
+      "tag": "0002_fluffy_blazing_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1774398349634,
+      "tag": "0003_huge_vermin",
+      "breakpoints": true
     }
   ]
 }
